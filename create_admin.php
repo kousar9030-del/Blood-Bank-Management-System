@@ -1,0 +1,21 @@
+
+<?php
+require "db.php";
+
+$username = "admin";
+$password = password_hash("Admin@123", PASSWORD_DEFAULT);
+
+$stmt = $conn->prepare(
+    "INSERT INTO users (username, password)
+     VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE password = VALUES(password)"
+);
+
+$stmt->bind_param("ss", $username, $password);
+
+if ($stmt->execute()) {
+    echo "Admin account created successfully!";
+} else {
+    echo "Error: " . $stmt->error;
+}
+?>
